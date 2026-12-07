@@ -1,0 +1,13 @@
+﻿lead_id,full_name,email,phone,company_name,source,signup_date
+WEB-101,  Алексей   Смирнов ,a.smirnov@techflow.example.com,+7 (999) 123-45-67,TechFlow LLC,Landing Page,2026-10-01
+WEB-102,Мария Иванова,m.ivanova@nordic.example.org,89162345678,Nordic Solutions,Webinar,2026-10-03
+WEB-103,  Дмитрий  Козлов,,+7-903-345-67-89,Alpha Retail,Cold Form,2026-10-05
+WEB-104,Алексей Смирнов,A.SMIRNOV@techflow.example.com,79991234567,TechFlow,Whitepaper,2026-10-08
+WEB-105,Елена   Соколова  ,elena.s@greenline.example.net,+1 (555) 234-5678,GreenLine Corp,Organic Search,2026-10-10
+WEB-106,Игорь Морозов,,8 (800) 555 35 35,,Partner Referral,2026-10-12
+WEB-107,  Анна   Волкова ,anna.volkova@skybridge.example.com,+998 90 123-45-67,SkyBridge,Landing Page,2026-10-15
+WEB-108,Сергей Лебедев,s.lebedev@vectorgroup.example.com,926-777-88-99,Vector Group,Ad Campaign,2026-10-18
+WEB-109,  Мария  Иванова ,m.ivanova@nordic.example.org,+7 916 234 56 78,Nordic Solutions Inc.,Demo Request,2026-10-20
+WEB-110,Ольга Новикова,   ,8-495-111-22-33,FinCore,Newsletter,2026-10-22
+WEB-111,Павел   Федоров,p.fedorov@cloudpeak.example.io,+7(925)444-33-22,CloudPeak,Webinar,2026-10-25
+WEB-112,  Наталья Попова  ,n.popova@biomed.example.org,79056667788,BioMed Labs,Landing Page,2026-10-28
