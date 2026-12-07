@@ -51,15 +51,14 @@ Original input files are never modified.
 ## Project Structure
 
 ```text
-03_excel_data_cleaner/
+excel-data-cleaner/
 ├── input/
-│   └── sample_files/
+│   ├── crm_partners_export.xlsx
+│   └── leads_website_export.csv
 ├── output/
-│   ├── cleaned_data.csv
-│   ├── cleaned_data.xlsx
-│   └── cleaning_report.txt
+│   └── .gitkeep
 ├── logs/
-│   └── cleaner.log
+│   └── .gitkeep
 ├── src/
 │   ├── __init__.py
 │   ├── config.py
@@ -72,15 +71,8 @@ Original input files are never modified.
 │   ├── logging_config.py
 │   └── main.py
 ├── tests/
-│   ├── __init__.py
-│   ├── test_loader.py
-│   ├── test_validator.py
-│   ├── test_cleaner.py
-│   ├── test_merger.py
-│   ├── test_exporter.py
-│   ├── test_report.py
-│   └── test_main.py
 ├── .gitignore
+├── License
 ├── requirements.txt
 └── README.md
 ```
