@@ -1,0 +1,2 @@
+# Optional browser smoke test and screenshots
+playwright>=1.45,<2

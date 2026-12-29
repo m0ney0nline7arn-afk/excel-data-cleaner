@@ -1,200 +1,97 @@
 # Excel Data Cleaner
 
-A Python-based data cleaning tool that processes multiple CSV and Excel files, normalizes customer information, removes duplicate records, merges datasets, and exports clean data to CSV and Excel.
+Локальное приложение для подготовки Excel и CSV к работе в бизнес-процессах. Оно помогает оценить качество таблицы, настроить последовательность исправлений, проверить результат и повторить обработку на следующем файле с помощью профиля.
 
-## Overview
+## Возможности
 
-Businesses often receive customer data from different sources in inconsistent formats. Spreadsheets may contain duplicate records, inconsistent column names, extra whitespace, missing values, and incorrectly formatted phone numbers.
+- Загрузка XLSX и CSV с выбором листа, строки заголовков, кодировки и разделителя.
+- Анализ пропусков, повторов, форматов, пробелов и возможных выбросов с объяснимой условной оценкой.
+- Правила для текста, телефонов, чисел, дат, пропусков, дубликатов и столбцов. Проверки обязательных полей, email и допустимых значений.
+- Предпросмотр до подтверждения, примеры изменённых ячеек и удаляемых строк.
+- Профили в SQLite с проверкой структуры нового файла. Готовые сценарии для клиентов, товаров, заказов и контактов.
+- Экспорт XLSX, CSV и отчёта JSON. История подтверждённых операций хранится локально.
 
-This project automates the data cleaning process.
+Исходный файл остаётся неизменным. Приложение обрабатывает загруженную таблицу в памяти.
 
-The application loads multiple CSV and XLSX files, validates their structure, normalizes customer information, merges the datasets, removes duplicate records, and generates clean output files with a processing report.
+## Установка и запуск
 
-Original input files are never modified.
+Нужен Python 3.11 или новее. Команды для Windows PowerShell выполняются из корня проекта.
 
-## Features
-
-- Multiple CSV and XLSX file processing
-- Automatic input file detection
-- Support for different CSV encodings
-- Automatic CSV delimiter detection
-- Column name normalization
-- Common column alias recognition
-- Required field validation
-- Whitespace normalization
-- Email normalization
-- Phone number normalization
-- Missing-value handling
-- Additional column preservation
-- Unknown column name normalization to snake_case
-- CRM summary row removal
-- Multiple dataset merging
-- Duplicate removal based on non-empty email addresses
-- Preservation of records without email addresses
-- Conflict resolution by retaining the first non-empty value
-- CSV and Excel export
-- Processing statistics and data quality report
-- Logging to file and console
-- Automated tests with Pytest
-
-## Technology Stack
-
-| Technology | Purpose                              |
-| ---------- | ------------------------------------ |
-| Python     | Main programming language            |
-| Pandas     | Data processing and manipulation     |
-| OpenPyXL   | Excel file processing and formatting |
-| CSV        | Data import and export               |
-| Logging    | Execution monitoring                 |
-| Pytest     | Automated testing                    |
-
-## Project Structure
-
-```text
-excel-data-cleaner/
-├── input/
-│   ├── crm_partners_export.xlsx
-│   └── leads_website_export.csv
-├── output/
-│   └── .gitkeep
-├── logs/
-│   └── .gitkeep
-├── src/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── loader.py
-│   ├── validator.py
-│   ├── cleaner.py
-│   ├── merger.py
-│   ├── exporter.py
-│   ├── report.py
-│   ├── logging_config.py
-│   └── main.py
-├── tests/
-├── .gitignore
-├── License
-├── requirements.txt
-└── README.md
-```
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/m0ney0nline7arn-afk/excel-data-cleaner.git
-cd excel-data-cleaner
-```
-
-Create a virtual environment:
-
-```bash
+~~~powershell
 python -m venv .venv
-```
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+~~~
 
-Activate it on Windows:
+Откройте адрес, показанный Streamlit. На macOS и Linux используйте .venv/bin/python вместо .\.venv\Scripts\python.exe.
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+## Пример обработки
 
-Install dependencies:
+1. Сгенерируйте демонстрационные файлы командой ниже.
+2. В разделе «Загрузка» откройте data/demo/messy_customers.xlsx.
+3. Изучите замечания в разделе «Анализ».
+4. В «Очистке» выберите столбцы и правило, проверьте его и добавьте в последовательность. Или выберите готовый сценарий в «Профилях».
+5. В «Предпросмотре» сравните таблицы и подтвердите результат.
+6. В «Экспорте» скачайте таблицу и отчёт. Для повторного использования сохраните правила в «Профилях».
 
-```bash
-pip install -r requirements.txt
-```
+~~~powershell
+.\.venv\Scripts\python.exe scripts/generate_demo_data.py
+~~~
 
-## Input Data
+Генератор создаёт messy_customers.xlsx, messy_customers.csv, clean_customers.xlsx и messy_products.xlsx. Все данные синтетические. Параметры --output и --seed позволяют выбрать каталог и начальное значение генератора.
 
-Place CSV or XLSX files inside the `input/` directory.
+## Интерфейс
 
-The application recognizes common variations of column names and normalizes them.
+![Главная](docs/screenshots/dashboard.png)
 
-### Required column
+![Анализ](docs/screenshots/analysis.png)
 
-- `name`
+[Очистка](docs/screenshots/cleaning.png) · [Профили](docs/screenshots/profiles.png) · [Предпросмотр](docs/screenshots/preview.png)
 
-### Optional columns
+Снимки сделаны в браузере на локальном приложении с синтетическими данными. Для повторного получения снимков установите playwright и совместимый Chromium. Затем запустите scripts/capture_screenshots.py. При использовании установленного браузера передайте --browser с путём к исполняемому файлу.
 
-- `email`
-- `phone`
-- `city`
+## Стек и структура
 
-Additional columns are preserved and normalized.
+Python, Streamlit, Pandas, NumPy, OpenPyXL, Plotly, SQLite и Pytest.
 
-The application does not remove records simply because their email address is missing.
+~~~text
+app.py                    интерфейс и навигация
+src/table_io.py           импорт таблиц
+src/quality.py            анализ качества
+src/engine.py             последовательное выполнение правил
+src/ui_rules.py           настройка правил
+src/store.py              профили, история и настройки
+src/downloads.py          экспорт в память
+src/presets.py            готовые сценарии
+src/main.py               прежний пакетный режим
+scripts/                  генератор и снимки интерфейса
+data/demo/                синтетические примеры
+docs/                     руководства и снимки
+tests/                    автоматические тесты
+~~~
 
-## Data Cleaning Rules
+Профили и история по умолчанию находятся в data/database/cleaner.sqlite3. Путь можно изменить через переменную среды EXCEL_CLEANER_DB. В базе хранятся правила и метаданные операций. Примеры исходных ячеек в историю не записываются. Не помещайте конфиденциальные значения в названия профилей и параметры правил.
 
-| Field              | Processing                                            |
-| ------------------ | ----------------------------------------------------- |
-| Name               | Removes leading, trailing, and excessive whitespace   |
-| Email              | Trims whitespace and converts to lowercase            |
-| Phone              | Removes non-digit characters                          |
-| Column names       | Normalizes names and recognizes common aliases        |
-| Duplicate records  | Removes duplicates based on non-empty email addresses |
-| Missing email      | Preserves records without email addresses             |
-| Additional columns | Preserves available data                              |
-| Summary rows       | Removes recognized CRM summary rows                   |
+Прежний пакетный режим остаётся доступен командой python -m src.main. Он использует файлы из input/ и записывает результаты в output/.
 
-When duplicate records contain conflicting values, the application retains the first non-empty value.
+## Проверка
 
-## Usage
+~~~powershell
+.\.venv\Scripts\python.exe -m pytest -q
+~~~
 
-Run the application:
+Тесты используют временные файлы и базы. Для проверки браузерного сценария можно выполнить скрипт получения снимков.
 
-```bash
-python -m src.main
-```
+## Ограничения
 
-The program will:
+- Интерфейс принимает CSV и XLSX до 25 МБ, 200 000 строк и 500 столбцов. XLS не поддерживается.
+- Числовые идентификаторы в Excel, уже потерявшие ведущие нули при сохранении, восстановить невозможно. CSV читается как текст для сохранения таких идентификаторов.
+- Неоднозначные даты со слешем требуют явного выбора порядка. Выбросы IQR и оценка качества служат подсказками для проверки.
+- Формулы Excel читаются по сохранённым значениям. Макросы не выполняются. Форматирование исходной книги при экспорте не переносится.
+- Приложение рассчитано на локальную работу одного пользователя. Для общего сервера потребуются отдельные решения для доступа, изоляции данных и эксплуатации.
 
-1. Find CSV and XLSX files in the input directory.
-2. Load the available datasets.
-3. Validate the data structure.
-4. Normalize column names.
-5. Clean individual datasets.
-6. Remove recognized summary rows.
-7. Merge the datasets.
-8. Remove duplicate records based on email.
-9. Export the cleaned data to CSV and Excel.
-10. Generate a processing report.
-11. Write execution logs.
+## Документация и адаптация
 
-## Output
+[Руководство пользователя](docs/user_guide.md) · [Архитектура](docs/architecture.md) · [Правила очистки](docs/cleaning_rules.md) · [Адаптация под клиента](docs/client_adaptation_guide.md)
 
-Generated files:
-
-- `output/cleaned_data.csv`
-- `output/cleaned_data.xlsx`
-- `output/cleaning_report.txt`
-- `logs/cleaner.log`
-
-## Example Statistics
-
-Example results from the included sample dataset:
-
-| Metric                  | Result |
-| ----------------------- | -----: |
-| Files processed         |      2 |
-| Rows before cleaning    |     22 |
-| Rows after cleaning     |     16 |
-| Duplicates removed      |      6 |
-| Missing email addresses |      6 |
-| Missing phone numbers   |      0 |
-
-## Testing
-
-Run automated tests:
-
-```bash
-pytest -v
-```
-
-The test suite covers file loading, CSV encodings, column validation, data cleaning, phone and email normalization, duplicate removal, dataset merging, file exports, report generation, and application-level integration.
-
-**Latest test result: 52 passed.**
-
-## License
-
-This project is licensed under the MIT License. See the [License](License) file for details.
+Условия использования указаны в [LICENSE.txt](LICENSE.txt).

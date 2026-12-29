@@ -27,3 +27,10 @@ output/*
 # OS
 .DS_Store
 Thumbs.db
+# Local application data
+data/database/
+*.sqlite3
+*.sqlite3-*
+# Browser test artifacts
+playwright-report/
+test-results/
